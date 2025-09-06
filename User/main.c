@@ -16,6 +16,8 @@ int main(void)
 	
 	GPIO_Init(GPIOA, &GPIO_InitStructure);					//将赋值后的构体变量传递给GPIO_Init函数
 															//函数内部会自动根据结构体的参数配置相应寄存器
+			
+			
 															//实现GPIOA的初始化
 	
 	/*主循环，循环体内的代码会一直循环执行*/
@@ -24,6 +26,8 @@ int main(void)
 		/*使用GPIO_Write，同时设置GPIOA所有引脚的高低电平，实现LED流水灯*/
 		GPIO_Write(GPIOA, ~0x0001);	//0000 0000 0000 0001，PA0引脚为低电平，其他引脚均为高电平，注意数据有按位取反
 		Delay_ms(100);				//延时100ms
+
+		
 		GPIO_Write(GPIOA, ~0x0002);	//0000 0000 0000 0010，PA1引脚为低电平，其他引脚均为高电平
 		Delay_ms(100);				//延时100ms
 		GPIO_Write(GPIOA, ~0x0004);	//0000 0000 0000 0100，PA2引脚为低电平，其他引脚均为高电平
